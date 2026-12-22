@@ -3,7 +3,7 @@
 <title>Kebijakan Privasi LapLang</title>
 <style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#2E3A4A}h1,h2{color:#2F4F6F}</style></head><body>
 <h1>Kebijakan Privasi LapLang (Laporan Langsung)</h1>
-<p>Terakhir diperbarui: 18 Desember 2026. Aplikasi LapLang dikelola oleh ASO (Access Service Operation), Makassar, Indonesia. Kontak: support.laplang@gmail.com.</p>
+<p>Terakhir diperbarui: 22 Desember 2026. Aplikasi LapLang dikelola oleh ASO (Access Service Operation), Makassar, Indonesia. Kontak: support.laplang@gmail.com.</p>
 
 <h2>1. Tentang aplikasi</h2>
 <p>LapLang menghubungkan pelanggan layanan jaringan internet dengan tim teknisi perusahaan untuk pemesanan, pelacakan, dan penyelesaian pekerjaan.</p>
@@ -12,16 +12,20 @@
 <ul>
 <li><b>Data akun:</b> nama, alamat email, kata sandi (disimpan terenkripsi oleh Firebase Authentication).</li>
 <li><b>Pelanggan:</b> alamat lengkap, nomor internet/telepon, produk layanan, nomor WhatsApp, lokasi saat membuat pesanan, foto lokasi dan modem yang Anda unggah.</li>
-<li><b>Tim teknisi:</b> dua nomor WhatsApp, lokasi perangkat saat status aktif (Idle/bertugas), foto selfie absensi dan foto hasil pekerjaan, data izin/sakit/cuti.</li>
+<li><b>Tim teknisi:</b> NIK (Nomor Induk Karyawan ASO), dua nomor WhatsApp, lokasi perangkat saat status aktif (Idle/bertugas), foto selfie absensi dan foto hasil pekerjaan, data izin/sakit/cuti beserta foto surat pendukung (surat sakit dapat memuat informasi kesehatan), wilayah kerja, serta jarak ke lokasi pelanggan saat pesanan diterima (untuk perhitungan poin kinerja).</li>
+<li><b>Leader:</b> NIK, wilayah yang dipegang, status akun (menunggu persetujuan, aktif, ditangguhkan, atau dinonaktifkan), catatan peringatan dan penangguhan dari Supervisor beserta alasannya, dan klarifikasi yang Anda kirim.</li>
 <li><b>Data teknis:</b> token notifikasi perangkat (Firebase Cloud Messaging).</li>
 <li><b>Data pesanan:</b> nomor tiket, status, waktu, alasan pembatalan, penilaian dan komentar.</li>
+<li><b>Pesan chat:</b> pesan teks antara pelanggan dan Tim yang menangani pesanan yang sama (maksimal 200 huruf per pesan, tanpa gambar).</li>
+<li><b>Laporan teknis:</b> saat pekerjaan selesai, Tim mencatat jenis gangguan, nomor ODP/port, nilai redaman sebelum dan sesudah, tindakan yang dilakukan, dan catatan. Laporan ini menjadi riwayat gangguan pelanggan.</li>
+<li><b>Ringkasan statistik internal:</b> rekap bulanan kinerja Tim dan jumlah pesanan per pelanggan (termasuk nama dan kontak pelanggan yang sering memesan), dipakai Leader untuk pengelolaan layanan.</li>
 </ul>
 
 <h2>3. Penggunaan lokasi</h2>
 <p>Lokasi pelanggan dipakai untuk mencari tim terdekat dan menentukan titik pekerjaan. Lokasi Tim dikumpulkan hanya saat Tim berstatus aktif, termasuk saat aplikasi berjalan di latar belakang melalui notifikasi layanan, agar pelanggan dapat melihat tim yang tersedia dan Tim yang sedang menuju lokasi. Lokasi tidak dikumpulkan saat Tim berstatus Offline. Lokasi pelanggan yang ditampilkan di area gangguan massal dibulatkan.</p>
 
 <h2>4. Tujuan penggunaan</h2>
-<p>Memproses dan melacak pesanan, menghubungkan pelanggan dengan tim, mencatat kehadiran dan kinerja Tim, mengirim notifikasi layanan, serta membuat rekap internal perusahaan. Kami tidak menjual data pribadi dan tidak menggunakan data untuk iklan.</p>
+<p>Memproses dan melacak pesanan, menghubungkan pelanggan dengan tim, mencatat kehadiran dan kinerja Tim, memverifikasi serta mengelola akun Leader, mengirim notifikasi layanan, serta membuat rekap internal perusahaan. Kami tidak menjual data pribadi dan tidak menggunakan data untuk iklan.</p>
 
 <h2>5. Pihak ketiga</h2>
 <ul>
@@ -31,10 +35,17 @@
 </ul>
 
 <h2>6. Siapa yang dapat melihat data</h2>
-<p>Pelanggan melihat tim yang dipesan dengan nama yang disamarkan. Tim melihat data pesanan yang ditugaskan kepadanya. Leader/administrator perusahaan dapat melihat data akun dan pesanan untuk pengelolaan layanan.</p>
+<p>Pelanggan melihat tim yang dipesan dengan nama yang disamarkan. Tim melihat data pesanan yang ditugaskan kepadanya, termasuk riwayat gangguan pelanggan yang sedang dilayani. Chat hanya dapat dibaca oleh pelanggan dan Tim yang menangani pesanan itu, serta Leader yang hanya dapat membaca (tidak dapat menulis). Leader perusahaan dapat melihat data akun, pesanan, laporan teknis, dan statistik untuk pengelolaan layanan. Supervisor perusahaan melihat akun Leader dan kinerja Tim per wilayah; untuk menghitung kinerja tersebut akunnya memiliki akses baca ke catatan pesanan.</p>
 
 <h2>7. Penyimpanan dan penghapusan</h2>
-<p>Data disimpan selama akun aktif. Anda dapat menghapus akun kapan saja melalui menu <b>Hapus akun saya</b> di dalam aplikasi, atau melalui halaman <a href="hapus-akun.html">Penghapusan Akun</a>. Penghapusan akun menghapus profil dan akses login. Catatan pesanan yang sudah ada disimpan sebagai arsip layanan perusahaan untuk keperluan pembukuan dan penanganan keluhan selama 2 tahun, setelah itu dihapus.</p>
+<p><b>Masa simpan otomatis:</b></p>
+<ul>
+<li>Pesan chat dihapus sekitar 24 jam setelah pesanan selesai atau dibatalkan. Penghapusan dijalankan oleh aplikasi di perangkat Leader, sehingga dapat tertunda sampai aplikasi Leader dibuka.</li>
+<li>Foto lokasi, foto modem, dan foto hasil pekerjaan dihapus 90 hari setelah pesanan dibuat, dengan cara yang sama.</li>
+<li>Catatan pesanan, laporan teknis, riwayat gangguan, ringkasan statistik, data absensi (termasuk selfie), data izin/sakit/cuti, dan catatan tindakan Supervisor beserta klarifikasi disimpan sebagai arsip perusahaan selama 2 tahun, setelah itu dihapus oleh pengelola.</li>
+<li>Daftar NIK resmi karyawan dikelola perusahaan dan tidak ikut terhapus saat akun dihapus.</li>
+</ul>
+<p>Data akun disimpan selama akun aktif. Anda dapat menghapus akun kapan saja melalui menu <b>Hapus akun saya</b> di dalam aplikasi, atau melalui halaman <a href="hapus-akun.html">Penghapusan Akun</a>. Penghapusan akun menghapus profil dan akses login. Akun Leader juga dilepas dari wilayahnya dan NIK-nya dapat dipakai mendaftar lagi. Catatan pesanan yang sudah ada disimpan sebagai arsip layanan perusahaan untuk keperluan pembukuan dan penanganan keluhan selama 2 tahun, setelah itu dihapus.</p>
 
 <h2>8. Keamanan</h2>
 <p>Data dikirim melalui koneksi terenkripsi dan akses dibatasi dengan aturan keamanan database berdasarkan peran pengguna.</p>
